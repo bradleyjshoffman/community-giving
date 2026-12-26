@@ -4,9 +4,11 @@
 // donors drop things off. People: first names for gift tags.
 // The organizer's control panel is the site with ?admin=<admin_key>; its link is in Settings.
 
-// Leave this blank when the script was opened from the sheet (Extensions > Apps Script).
-// For a standalone script, put the spreadsheet's ID here.
-var SHEET_ID = '';
+/**
+ * Limits this script to the spreadsheet it's attached to, so Google asks for access to that one
+ * file instead of all of them. It has to be opened from the sheet (Extensions > Apps Script).
+ * @OnlyCurrentDoc
+ */
 
 var TABS = {
   families: { name: 'Families', headers: ['Code', 'Family name', 'Volunteer', 'Private link', 'Token', 'Active', 'Notes', 'Delivery notes'] },
@@ -646,7 +648,7 @@ function sameName_(a, b) {
 }
 
 function book_() {
-  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive();
+  return SpreadsheetApp.getActive();
 }
 
 // The site's address, always ending in / or .html so ?f= and friends can be added to it.
