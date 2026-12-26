@@ -72,6 +72,7 @@ test('private details only reach the people who need them', () => {
   assert.ok(!has(api.getVolunteer(V2), 'Zebediah') && !has(api.getFamily(T2), 'Zebediah'));
   assert.ok(!has(api.getFamily(T1), 'Donna Donor'), 'families never see who gave');
   assert.ok(has(api.getAdmin(ADMIN), 'Donna Donor'));
+  assert.equal(api.getAdmin(ADMIN).settings.currency, '$');
 });
 
 test('wrong links are refused', () => {

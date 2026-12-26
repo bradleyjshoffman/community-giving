@@ -149,7 +149,7 @@
         };
       });
       return {
-        families: fams,
+        settings: settings, families: fams,
         volunteers: volunteers.map(function (n) {
           return { name: n, address: addresses[n] || '', link: SITE + '?v=' + volunteerToken(n), families: fams.filter(function (f) { return same(f.volunteer, n); }).map(function (f) { return f.code; }) };
         })

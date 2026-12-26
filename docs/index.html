@@ -936,6 +936,7 @@
   }
 
   function renderAdmin(data) {
+    renderFooter(data.settings);
     var names = data.volunteers.map(function (v) { return v.name; });
     var active = data.families.filter(function (f) { return f.active; });
     var unassigned = active.filter(function (f) { return !f.volunteer; }).length;

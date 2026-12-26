@@ -315,6 +315,7 @@ function getAdmin(key) {
     };
   });
   return {
+    settings: publicSettings_(),
     families: families,
     volunteers: volunteers_().map(function (v) {
       return {
@@ -480,6 +481,10 @@ function setUp() {
   DEFAULT_SETTINGS.forEach(function (row) {
     if (have.indexOf(row[0]) < 0) settings.appendRow(row);
   });
+  // Plain text, so a deadline like "June 1" stays exactly as it's typed. Set after the rows are
+  // added, since adding a row can bring back automatic formatting.
+  settings.getRange(2, 1, settings.getMaxRows() - 1, 3).setNumberFormat('@').setHorizontalAlignment('left');
+  settings.setColumnWidth(1, 150).setColumnWidth(2, 320).setColumnWidth(3, 520);
 
   var items = sheet_('items');
   var statusCol = headersOf_(items).indexOf('Status') + 1;
@@ -623,8 +628,8 @@ function ensureTab_(key) {
   sheet.appendRow(tab.headers);
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, tab.headers.length).setFontWeight('bold');
-  // Plain text, so a name like "June" or a deadline like "June 1" isn't turned into a date.
-  if (key === 'people' || key === 'settings') sheet.getRange(2, 1, sheet.getMaxRows() - 1, tab.headers.length).setNumberFormat('@');
+  // Plain text, so a name like "June 1" isn't turned into a date.
+  if (key === 'people') sheet.getRange(2, 1, sheet.getMaxRows() - 1, tab.headers.length).setNumberFormat('@');
   if (key === 'volunteers') {
     var families = ss.getSheetByName(TABS.families.name);
     var col = families ? headersOf_(families).indexOf('Volunteer') + 1 : 0;

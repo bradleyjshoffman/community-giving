@@ -17,16 +17,16 @@ Open it. You'll see the demo, because it isn't connected to a sheet yet.
 
 1. Create a new, blank Google Sheet.
 2. Go to **Extensions → Apps Script**.
-3. Delete what's there, paste in everything from [apps-script/Code.gs](apps-script/Code.gs), and save.
-4. Go back to the sheet and reload it. A **Giving site** menu appears after a few seconds.
-5. Choose **Giving site → 1. Set up the sheet**. Google asks for permission the first time. Since you're running your own copy of the script, it may say the app isn't verified. Choose **Advanced**, then continue. If nothing changes afterward, choose the menu item again.
+3. Delete what's there, paste in everything from [apps-script/Code.gs](apps-script/Code.gs), and save. Click **Untitled project** at the top to give it a name.
+4. Go back to the sheet and reload the page in your browser. A **Giving site** menu appears next to Help, which can take 10 seconds or so.
+5. Choose **Giving site → 1. Set up the sheet**. The first time, Google asks for permission. Click **OK** and choose your account. Google may warn that it hasn't verified the app, because it's your own copy. Click **Advanced**, then the link to continue. The script only asks for access to this one spreadsheet. If the tabs don't appear afterward, choose the menu item again.
 
 You should now have five tabs: Families, Items, Settings, Volunteers and People.
 
 ## 3. Connect the two
 
-1. In Apps Script, click **Deploy → New deployment**, and choose the type **Web app**.
-2. Set **Execute as** to **Me**, and **Who has access** to **Anyone**. Click **Deploy**.
+1. In Apps Script, click **Deploy → New deployment**. Click the gear next to **Select type** and choose **Web app**.
+2. Set **Execute as** to **Me**, and **Who has access** to **Anyone**, not "Anyone with Google account." Click **Deploy**.
 3. Copy the web app address, which ends in `/exec`.
 4. On GitHub, open `docs/config.js` in your copy and click the pencil to edit it. Paste the address between the quotes after `apiUrl`, and put in your site's name while you're there. Commit the change.
 5. In the sheet's **Settings** tab, paste your site's address from step 1 next to `site_url`.
