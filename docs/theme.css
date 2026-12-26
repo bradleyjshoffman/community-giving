@@ -1,0 +1,64 @@
+/* The look of the site. Change the values here; nothing in index.html needs to be touched.
+   Not sure what something does? Change it, reload the page and see. */
+
+:root {
+  /* Page */
+  --bg: #f4f5f7;               /* page background, and inside text boxes */
+  --surface: #ffffff;          /* cards and pop-ups */
+  --ink: #1f2933;              /* main text */
+  --muted: #55616e;            /* smaller, quieter text */
+  --line: #d5dae0;             /* borders and dividers */
+
+  /* Banner across the top, and the short messages that pop up at the bottom */
+  --header-bg: #24384f;
+  --header-ink: #ffffff;
+  --header-muted: #c9d4e0;     /* the line under the site's name */
+
+  /* Buttons, links and the person who's selected */
+  --accent: #1f5fa8;
+  --on-accent: #ffffff;        /* text on top of --accent */
+
+  /* Small labels like "Covered", and delivery notes */
+  --label-bg: #e4ebf3;
+  --label-ink: #24384f;
+
+  --error: #b3261e;
+
+  /* Shape */
+  --radius: 10px;              /* cards and pop-ups. 0 for square corners */
+  --radius-small: 8px;         /* buttons and text boxes */
+  --page-width: 960px;
+
+  /* Fonts. To use a Google font, put its @import line at the very top of this file,
+     then add its name at the front of the list. */
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-weight: 700;
+
+  color-scheme: light;
+}
+
+/* Colors for people whose device is in dark mode. Delete this whole block to always use the ones above. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181d;
+    --surface: #1e242b;
+    --ink: #e8ecf0;
+    --muted: #a7b2be;
+    --line: #38424d;
+
+    --header-bg: #1c2c3e;
+    --header-ink: #ffffff;
+    --header-muted: #b9c6d4;
+
+    --accent: #7fb2ec;
+    --on-accent: #0d1b2a;
+
+    --label-bg: #2c3a49;
+    --label-ink: #d9e5f1;
+
+    --error: #ff9a92;
+
+    color-scheme: dark;
+  }
+}
